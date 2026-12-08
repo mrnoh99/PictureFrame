@@ -16,14 +16,26 @@ iOS 사진 앱의 특정 앨범과 Adobe Lightroom 사용자 앨범에서 사진
 | **2단 이미지 캐시 + 미리 받기** | 메모리+디스크 캐시 및 다음 사진 prefetch로 매끄러운 전환, 재다운로드 방지 |
 | **화면 크기 맞춤 다운로드** | 큰 원본 대신 iPad 화면 해상도에 맞춰 받아 속도·메모리 최적화 |
 | **화면 꺼짐 방지** | 액자 모드에서 `isIdleTimerDisabled = true` |
-| **iPad 가로 기본** | 거치형 액자에 맞춰 iPad·iPhone 모두 가로(Landscape) 전용으로 동작 |
+| **Split View / Slide Over** | iPad 멀티태스킹 지원 — 창 크기에 맞춰 슬라이드쇼·콜라주 레이아웃이 자동 조정되고, 모든 방향(가로/세로)에서 동작 |
 
 ## 요구 사항
 
 - iOS 17.0+
 - Xcode 16.0+
-- iPad 가로(Landscape) 방향 기본 (세로 모드는 비활성화)
+- iPad (Split View / Slide Over 멀티태스킹 지원)
 - Adobe Developer Console API 자격 증명 (Lightroom 연동 시)
+
+## 빌드 방법
+
+```bash
+git clone https://github.com/mrnoh99/PictureFrame.git
+cd PictureFrame
+open PictureFrame.xcodeproj
+```
+
+- 시뮬레이터(iPad)는 별도 설정 없이 바로 빌드/실행됩니다 (⌘R).
+- 실기기에 설치하려면 Xcode → Target `PictureFrame` → Signing & Capabilities 에서 본인의 **Team** 과 고유한 **Bundle Identifier** 로 변경하세요.
+- Lightroom 로그인은 Adobe 파트너 승인이 필요하므로, 그 외 기능(사진 앨범/폴더)은 승인 없이 사용 가능합니다.
 
 ## Lightroom 연동 설정
 

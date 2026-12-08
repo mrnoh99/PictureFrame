@@ -25,6 +25,8 @@ struct WidgetOverlayView: View {
                 Text(context.date, format: .dateTime.hour().minute())
                     .font(.system(size: 46, weight: .semibold, design: .rounded))
                     .monospacedDigit()
+                    .minimumScaleFactor(0.5)
+                    .lineLimit(1)
                 Text(context.date, format: .dateTime.weekday(.wide).month().day())
                     .font(.callout)
                     .foregroundStyle(.white.opacity(0.85))

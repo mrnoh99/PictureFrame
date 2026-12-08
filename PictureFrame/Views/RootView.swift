@@ -80,12 +80,25 @@ struct RootView: View {
         }
     }
 
-    @ViewBuilder
     private var frameView: some View {
-        let lightroomService = LightroomService(auth: lightroomAuth)
-        let folderService = FolderPhotoService(settings: settings)
-        let vm = FrameViewModel(settings: settings, photoLib: photoLib,
-                                lightroom: lightroomService, folder: folderService)
-        FrameContainerView(viewModel: vm)
+        FrameHostView(photoLib: photoLib, lightroomAuth: lightroomAuth, settings: settings)
+    }
+}
+
+/// FrameViewModel 을 한 번만 생성해 유지한다.
+/// (body 가 다시 계산될 때마다 새 뷰모델/구독이 만들어지는 것을 방지 — 스플릿 뷰로 창 크기가 바뀌어도 재생성되지 않는다.)
+private struct FrameHostView: View {
+    @StateObject private var viewModel: FrameViewModel
+
+    init(photoLib: PhotoLibraryService, lightroomAuth: LightroomAuthService, settings: SettingsStore) {
+        _viewModel = StateObject(wrappedValue: FrameViewModel(
+            settings: settings,
+            photoLib: photoLib,
+            lightroom: LightroomService(auth: lightroomAuth),
+            folder: FolderPhotoService(settings: settings)))
+    }
+
+    var body: some View {
+        FrameContainerView(viewModel: viewModel)
     }
 }

@@ -2,7 +2,7 @@ import SwiftUI
 
 /// DisplayMode 에 따라 슬라이드쇼 / 콜라주 / 그리드 뷰를 전환한다.
 struct FrameContainerView: View {
-    @StateObject var viewModel: FrameViewModel
+    @ObservedObject var viewModel: FrameViewModel
     @EnvironmentObject private var settings: SettingsStore
 
     var body: some View {
